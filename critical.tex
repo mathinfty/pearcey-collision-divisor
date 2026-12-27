@@ -1,0 +1,1482 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,hmargin=26mm,vmargin=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\Disc}{\operatorname{Disc}}
+\newcommand{\fp}{\operatorname{fp}}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\cE}{\mathcal E}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cM}{\mathcal M}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\NN}{\mathbb N}
+\renewcommand{\Re}{\operatorname{Re}}
+\renewcommand{\Im}{\operatorname{Im}}
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+\title{\bfseries Critical asymptotics of the reduced binomial discriminant\\
+and the Pearcey collision divisor}
+\author{}
+\date{27 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Near the closing of the gap in the unitary Hermite zero distribution,
+the reduced binomial discriminant, after exponential normalization
+through degree four, converges to a canonical product over collisions
+of the Pearcey integral. We prove a uniform fourth-power upper bound
+for the number of collisions and a matching lower bound, with
+multiplicities. A signed fourth moment of the collision divisor has
+a logarithmic main term with an explicit coefficient. In particular
+genus four is necessary in radial order. We compute the real
+normalizing coefficients up to additive $o(1)$ by separating the
+individual roots at the cut from those admitting a uniform
+two-saddle expansion. In a sector about the positive real axis
+we obtain a complete expansion of the limiting logarithm in
+even powers and three logarithmic terms.
+\end{abstract}
+
+\section{Statements}
+Write $L=\binom n3$, $N=\binom n2$, and
+\[
+ B_n(x,q)=\sum_{j=0}^n \binom nj q^{\binom j2}x^j,\qquad
+ P_n(q)=\frac{\Disc_x B_n(x,q)}{n^n q^{2L}(1-q)^N}.
+\]
+We use $T_n(s)=\log P_n(e^s)$ for real $s>0$.
+Throughout the paper set
+\[
+ t=ns,\qquad s(Z)=4/n+n^{-3/2}Z,\qquad
+ D_n(Z)=P_n(e^{s(Z)}),\qquad C_{j,n}=n^{-3j/2}T_n^{(j)}(4/n)
+\]
+with $C_{0,n}=T_n(4/n)$. The limiting field is
+\[
+ F(Z,w)=\sqrt{2/\pi}\int_{\RR}\exp(-4y^4/3+Zy^2/2+\ii wy)\,\dd y .
+\]
+Let $\cC$ denote the multiset of $\xi\in\CC$ obtained by projecting
+the solutions of $F(\xi,w)=F_w(\xi,w)=0$. Thus two distinct
+spatial points contribute twice, even at the same parameter.
+Write $\cC_n$ for the zero multiset of $D_n$.
+All sums and counts below include multiplicity.
+
+\begin{theorem}\label{th:main}
+The multiset $\cC$ is locally finite, has no real point and is the
+local limit of $\cC_n$ as a divisor. There are absolute constants
+$c,C,R_0>0$ such that, writing $N_{\cZ}(R)=\#\{\xi\in\cZ:|\xi|\le R\}$,
+\begin{align}
+ N_{\cC_n}(R)&\le CR^4\qquad(n\ge2,\ R\ge1),\\
+ cR^4\le N_{\cC}(R)&\le CR^4\qquad(R\ge R_0),\\
+ N_{\cC_n}(R)&\ge cR^4\qquad(R_0\le R\le c\sqrt n).
+\end{align}
+More precisely, for $\cZ=\cC$, $R\ge2$, or $\cZ=\cC_n$,
+$2\le R\le c\sqrt n$, one has
+\begin{equation}\label{eq:fourthmoment}
+ \sum_{\substack{\xi\in\cZ\\|\xi|\le R}}\xi^{-4}
+       =-\frac{\sqrt3}{512\pi}\log R+O(1).
+\end{equation}
+Locally uniformly on $\CC$,
+\begin{equation}\label{eq:product}
+ D_n(Z)\exp\!\left(-\sum_{j=0}^4 C_{j,n}Z^j/j!\right)
+       \longrightarrow
+ \cP(Z):=\prod_{\xi\in\cC} E_4(Z/\xi),\qquad
+ E_4(z)=(1-z)e^{z+z^2/2+z^3/3+z^4/4}.
+\end{equation}
+The product has order four and infinite type, with
+\[
+    \log\max_{|Z|=R}|\cP(Z)|\sim
+                 \frac{\sqrt3}{2048\pi}R^4\log R .
+\]
+\end{theorem}
+
+\begin{theorem}\label{th:centers}
+There are real constants $A_0,B_0,E_0$, $A_1,B_1,E_1$,
+$A_2,E_2$, $A_3,E_3$ and $E_4^*$, given by convergent integrals
+and sums in Section~\ref{sec:constants}, such that
+\begin{align*}
+ C_{0,n}&=(L+N)\frac4n-N\log(e^{4/n}-1)+
+      n^2 A_0+n B_0-\frac{7\sqrt3}{48\pi}\log n+E_0+o(1),\\
+ C_{1,n}&=n^{3/2} A_1+\sqrt n\,B_1+E_1+o(1),\\
+ C_{2,n}&=n A_2+\frac{\sqrt3}{128\pi}\log n+E_2+o(1),\\
+ C_{3,n}&=\sqrt n\,A_3+E_3+o(1),\\
+ C_{4,n}&=\frac{3\sqrt3}{512\pi}\log n+E_4^*+o(1).
+\end{align*}
+These expressions, omitting the $o(1)$ terms, may replace the
+coefficients in \eqref{eq:product}.
+\end{theorem}
+
+
+To state an expansion at infinity put
+\begin{align}
+ \mathcal G(Z)&=\cP(Z)\exp\left(E_0+E_1 Z+\tfrac12 E_2Z^2+
+                          \tfrac16 E_3Z^3+\tfrac1{24}E_4^*Z^4\right),\label{eq:G}\\
+ \mathcal L(Z)&=-\frac{\sqrt3}{2048\pi}(Z^4+16Z^2)
+                                    +\frac{7\sqrt3}{24\pi}.\label{eq:L}
+\end{align}
+The choice of the five constants in \eqref{eq:G} relates the
+normalization at zero to the behavior at infinity.
+
+\begin{theorem}\label{th:sector}
+For some $\theta_0>0$, $\mathcal G$ has no zeros in
+$|\arg Z|\le\theta_0$. In a possibly smaller such sector,
+for every fixed integer $m\ge2$ there are real constants $d_j$
+independent of the truncation such that
+\begin{equation}\label{eq:sector}
+ \log\mathcal G(Z)=
+      \mathcal L(Z)\log Z+\sum_{j=0}^m d_j Z^{4-2j}
+                       +O_m(|Z|^{2-2m})\qquad (|Z|\to\infty).
+\end{equation}
+The branches are real on the positive axis. Every fixed number
+of derivatives can be taken in a smaller sector, gaining a
+factor $|Z|^{-1}$ in the error per derivative.
+\end{theorem}
+
+Sokal \cite[slides 32--34]{Sokal} posed coefficient questions
+for this discriminant. The circular zero law and the closing of its
+gap at $t=4$ were studied by Kabluchko \cite{Kab}.
+Li, Hu and Wang \cite[Theorem 3]{LHW} treat the two-saddle
+regime and the Pearcey scaling for the underlying unitary Hermite
+polynomials. Schubr \cite[Theorem 5.9]{Schubr} locates the nearest
+collision of the limiting field by a computer-assisted argument.
+We give details of the extra uniformity needed here. In particular
+complex perturbations of both parameters are used to follow
+all except $O(R^2)$ spatial roots on the parameter disk $|Z|\le R$.
+The remaining roots form a monic polynomial whose Mahler measure
+can be controlled without tracking the separate roots. None of
+the estimates below uses the numerical location of a collision or
+coefficient positivity of $P_n$.
+
+\section{The real roots and the critical field}
+Let
+\begin{align*}
+ p_{n,t}(z)&=\sum_{j=0}^n\binom nj e^{-t j(n-j)/(2n)}z^j
+           =B_n(e^{-(n-1)t/(2n)}z,e^{t/n}),\\
+ Q_n(t,u)&=e^{nt/8-\ii nu/2}p_{n,t}(e^{\ii u})
+       =\sum_{j=0}^n\binom nj e^{t(j-n/2)^2/(2n)+\ii(j-n/2)u}.
+\end{align*}
+The first polynomial is monic and reciprocal. The centered function
+is even in $u$ and satisfies $\partial_tQ_n=-\partial_u^2 Q_n/(2n)$.
+Rescaling the discriminant gives
+\begin{equation}\label{eq:disc}
+ P_n(e^s)=\frac{e^{(L+N)s}}{n^n(1-e^s)^N}\Disc p_{n,ns}.
+\end{equation}
+
+For $t>0$ all zeros of $Q_n(t,\cdot)$ are real and simple.
+Here are details. At $t=0$ the function is $(2\cos(u/2))^n$.
+At $u=\pi+\sqrt{t/n}\,x$, after division by $(-\sqrt{t/n})^n$,
+the limiting function as $t\downarrow0$ is the probabilists'
+monic Hermite polynomial $\exp(-\tfrac12\partial_x^2)x^n$.
+This follows by expanding the finite exponential sum, or applying
+the heat equation to the leading term at $\pi$. The convergence
+holds locally uniformly. Hermite orthogonality gives distinct real
+zeros, so the $n$ roots in one period are real and simple at small
+positive times. While simple, write their positions as
+$u_i$ modulo $2\pi$ and their velocities as $W_i=\dd u_i/\dd t$.
+Factoring the trigonometric product and using the equation gives
+\[
+ W_i=\frac{1}{2n}\sum_{l\ne i}\cot((u_i-u_l)/2).
+\]
+Thus $S_n(t)=\sum_{i<l}\log(4\sin^2((u_i-u_l)/2))$ satisfies
+\begin{equation}\label{eq:energy}
+              S_n'(t)=2n\sum_i W_i^2.
+\end{equation}
+The sum cannot tend to $-\infty$, excluding a first collision.
+This proves the assertion for all positive times. Since
+$\prod_i e^{\ii u_i}=(-1)^n$, \eqref{eq:disc} yields
+\begin{equation}\label{eq:T}
+ T_n(s)=(L+N)s-N\log(e^s-1)-n\log n+S_n(ns).
+\end{equation}
+The Hermite scaling shows that the discriminant vanishes to
+order exactly $N$ at $s=0$. Consequently the rational expression
+$P_n(q)$ is a Laurent polynomial and $D_n$ is entire of exponential
+type. This is all that is required of its algebraic normalization.
+
+Write $m=\lfloor n/2\rfloor$ and $e=n-2m$. There are exactly $m$
+roots in $0<u<\pi$, listed from the cut as
+\[
+            0<u_{0,n}(t)<\cdots<u_{m-1,n}(t)<\pi .
+\]
+Indeed $Q_n(t,0)>0$, the roots occur in reflected pairs, and
+there is a simple root at $\pi$ precisely for odd $n$. This
+last root has zero velocity.
+
+Define
+\[
+    \cF_n(Z,w)=2^{-n}n^{-1/4} Q_n(4+Z/\sqrt n,n^{-3/4}w).
+\]
+Then $\cF_n\to F$ locally uniformly on $\CC^2$ with all derivatives.
+We record the bound
+\begin{equation}\label{eq:criticalbound}
+     |\cF_n(Z,w)|\le C_A e^{C_A R^2}\quad
+           (R\ge1,\ |Z|\le A R,\ |w|\le A R^{3/2}).
+\end{equation}
+In fact, with $x=(j-n/2)/n$, the binary relative entropy with
+respect to $1/2$ is at least $2x^2+4x^4/3$, by its Taylor
+series. Near $x=0$ Stirling's formula gives the prefactor
+$\sqrt{2/(\pi n)}(1+o(1))$ as $n\to\infty$, $x\to0$.
+Uniformly in $j$ we may use the upper bound
+$C n^{-1/2}\exp(-2nx^2-cnx^4)$ for $2^{-n}\binom nj$ with some
+$c>0$, absorbing the endpoint loss where $|x|\ge1/4$.
+For $y=n^{1/4}x$, the quadratic term cancels. The summands in
+$\cF_n$ are bounded by
+\[
+ C n^{-3/4}\exp(-cy^4+A R y^2/2+A R^{3/2}|y|)
+      \le C n^{-3/4}\exp(-cy^4/2+C_A R^2).
+\]
+This proves \eqref{eq:criticalbound} and the Riemann sum limit.
+
+Integration by parts gives
+\begin{equation}\label{eq:pearcey}
+ F_Z=-F_{ww}/2,\qquad F_{www}=\tfrac3{16}(wF-ZF_w).
+\end{equation}
+For fixed $Z$ the Fourier transform is not identically zero.
+Hence every spatial multiple zero is exactly double, with
+$\det \partial(F,F_w)/\partial(Z,w)=-F_{ww}^2/2\ne0$.
+For real $Z$, all zeros in $w$ are real by the finite result and
+Hurwitz's theorem. A real double root would give two nonreal
+zeros upon decreasing $Z$ slightly, by the first equation in
+\eqref{eq:pearcey}. Thus there are no collisions at real parameters.
+This argument does not yet bound the spatial locations of
+collisions at complex parameters.
+
+\section{A uniform phase for the two saddles}\label{sec:phase}
+We construct a phase that locates simple roots including
+those whose index tends to infinity arbitrarily slowly.
+Our conventions for the phase and normalization will also
+determine the constant terms in Theorem~\ref{th:centers}.
+
+\subsection{Geometry on the real slice}
+For $4\le t\le 5$ and $0\le u\le\pi$, except $(t,u)=(4,0)$, put
+\[
+       p=\sqrt{t-4}+u^{1/3},\qquad M=np^4 .
+\]
+All implicit constants below are absolute unless indexed.
+The Gaussian integral formula reads
+\[
+ Q_n(t,u)=\sqrt{\frac{n}{2\pi t}}\int_{\RR}
+         e^{-nz^2/(2t)}(2\cosh((z+\ii u)/2))^n\,\dd z .
+\]
+Let $S(z)=-z^2/(2t)+\log(2\cosh((z+\ii u)/2))$ locally at
+each saddle. There is a saddle $z_+=x+\ii y=tA/2$ with $x>0$,
+$A=a+\ii b$, and another $z_-=-x+\ii y$. The saddle condition is
+\[
+     A=\tanh((tA/2+\ii u)/2).
+\]
+To specify the first saddle uniquely, take $0\le\chi\le\pi$
+and solve
+\begin{equation}\label{eq:param}
+ \frac{\sinh x}{x(\cosh x+\cos\chi)}=\frac2t,\qquad
+ y=\frac{x\sin\chi}{\sinh x},\qquad u=\chi-y .
+\end{equation}
+The first ratio decreases strictly for $x>0$. Indeed its derivative
+has numerator $x(1+\cos\chi\,\cosh x)-\sinh x(\cosh x+\cos\chi)$,
+which is largest at $\cos\chi=1$ and then negative.
+The ratio at zero is at least $1/2$ and it tends to zero at
+infinity. Thus $x$ is uniquely defined, increases in $\chi$, and
+$u$ increases strictly from zero to $\pi$, since $x/\sinh x$
+decreases. At the excluded endpoint take $x=0$ by continuity.
+
+Choose $S_+=S(z_+)$ with imaginary part of its log term in
+$[0,\pi/2]$ and $S_-=\overline{S_+}$. Write
+\[
+    v=\frac{\Im S_+}{\pi},\qquad
+    G=-S''(z_+)=\frac1t-\frac{1-A^2}4 .
+\]
+Differentiation at a saddle gives
+\begin{equation}\label{eq:dv}
+   (S_+)_u=\ii A/2,\quad (S_+)_t=A^2/8,\quad
+   v_u=a/(2\pi),\quad v_t=ab/(4\pi).
+\end{equation}
+In particular $v$ increases from $0$ to $1/2$ as $u$ ranges
+from $0$ to $\pi$. Uniformly,
+\begin{equation}\label{eq:scales}
+  a\asymp p,\quad |A|\lesssim p,\quad
+  \Re G\asymp |G|\asymp p^2,\quad
+  v\asymp up,\quad p^4\asymp (t-4)^2+v .
+\end{equation}
+For the first two comparisons, expand \eqref{eq:param} at the
+origin. The first ratio there is
+$1/2-x^2/24+\chi^2/8+O((x^2+\chi^2)^2)$.
+Hence $x^2\asymp t-4+\chi^2$ and $u\asymp\chi(x^2+\chi^2)$.
+The real part of $G$ is the negative curvature of $\Re S$ on the
+horizontal line through the two saddles. It is positive by the
+strictly negative derivative in \eqref{eq:param}, and is
+comparable to $x^2$ near zero by that expansion.
+The other estimates follow by continuity on the remaining
+compact region and integration of \eqref{eq:dv}.
+
+We use $u=X(t,v)$ for the inverse phase. A time derivative at
+fixed $v$ is denoted by $\partial_t$ when $v$ is the second
+argument of a function. In particular
+\begin{equation}\label{eq:invphase}
+         X_t=-b/2,\qquad X_v=2\pi/a .
+\end{equation}
+
+\subsection{A complex neighborhood with scaled radii}
+We use $p,M$ at a real base point $(t_0,u_0)$ satisfying the
+conditions above. There is a uniform $\epsilon>0$ such that on
+\begin{equation}\label{eq:disks}
+        |t-t_0|<\epsilon p^2,\qquad |u-u_0|<\epsilon p^3
+\end{equation}
+the two saddles and their local actions continue holomorphically,
+$|z_\pm|\lesssim p$, and $G_\pm=-S''(z_\pm)$ have real part
+comparable to $p^2$. We extend $v$ by
+$(S_+-S_-)/(2\pi\ii)$. Its variation on \eqref{eq:disks} is
+$O(\epsilon p^4)$ by \eqref{eq:dv} and the corresponding
+derivatives at the other saddle. Its inverse $X$ is defined on
+a similar polydisk of radii $\epsilon' p^2,\epsilon' p^4$ in
+$(t,v)$. All these claims follow by the uniform implicit function
+theorem. To see uniformity as $p\to0$, use the scaled variables
+$z/p,(t-4)/p^2,u/p^3$ and the phase $p^{-4}(S-\log 2)$.
+The expansion
+\begin{equation}\label{eq:tay}
+ S-\log 2=\frac{t-4}{8t}z^2+\frac{\ii uz}4-\frac{u^2}8
+           -\frac{(z+\ii u)^4}{192}+O(|z+\ii u|^6)
+\end{equation}
+gives bounded analytic functions on fixed neighborhoods of the
+scaled saddles. Their second derivatives are bounded away from
+zero by \eqref{eq:scales}. The same argument applies to the
+scaled phase difference divided by $p^4$, using $v_u\asymp p$.
+On the remaining compact parameter set the unscaled assertions
+suffice.
+
+\begin{lemma}\label{lem:two}
+On \eqref{eq:disks}, after a uniform reduction of $\epsilon$,
+and for $M$ larger than an absolute constant, one has the exact
+representation
+\begin{align}
+ Q_n(t,u)&=\frac1{\sqrt t}\big(e^{nS_+}\cA_++e^{nS_-}\cA_-\big),
+                                                        \label{eq:exact}\\
+ \cA_\pm&=G_\pm^{-1/2}\left(1+\frac{g_\pm}n+O(M^{-2})\right),
+ \quad
+ g_\pm=\frac{S^{(4)}(z_\pm)}{8G_\pm^2}
+                +\frac{5 S'''(z_\pm)^2}{24G_\pm^3}.       \label{eq:amp}
+\end{align}
+The square roots have positive real part and the amplitudes are
+holomorphic, conjugate to one another on real parameters.
+In particular $g_\pm=O(p^{-4})$. Each analytic error estimate
+here and below can be differentiated a fixed number of times
+on smaller disks, at costs $O(p^{-2}),O(p^{-3}),O(p^{-4})$
+per derivative in $t,u,v$, respectively, in the stated coordinates.
+\end{lemma}
+
+\begin{proof}
+Take the straight line $z=z_c+d r$, $r\in\RR$, through both
+saddles, with $z_c=(z_++z_-)/2$ and $d=(z_+-z_-)/2$.
+At real parameters $d=x\asymp p$ is positive. Throughout the
+polydisk its argument stays small, as does $\arg t$. The contour
+can be moved to this line by Gaussian decay at infinity. Split at
+$r=0$, and define $\cA_+$ by multiplying the integral over
+$r\ge0$ by $\sqrt{n/(2\pi)}\,e^{-nS_+}$, including $\dd z=d\,\dd r$.
+Use the other half for $\cA_-$. This proves \eqref{eq:exact}
+and the asserted conjugation symmetry. The parametrized integrals
+are holomorphic by local uniform Gaussian domination.
+
+For clarity, we give the uniform decay estimates for this
+deformation. At real parameters the real part of the phase on
+the line, up to a constant, is
+\[
+ -\frac{(xr)^2}{2t}+\frac12\log(\cosh(xr)+\cos\chi).
+\]
+By the monotonicity in \eqref{eq:param}, its only maximum for
+$r\ge0$ is at $1$. On bounded $r$ its drop from the maximum is
+at least $c p^4(r-1)^2$, with $c$ depending on the bound on $r$.
+Near the cusp this follows by differentiating the ratio in
+\eqref{eq:param} with respect to $x^2$, whose derivative near
+$(0,0)$ is bounded above by a negative constant. Integrating
+then gives a drop at least $c x^4(r^2-1)^2$. Away from the cusp
+use curvature at the saddle and compactness. At a zero of the
+integrand use its modulus instead of the logarithm. These
+estimates persist with adjusted constants on the complex disks
+by continuity in the scaled variables, using stationarity at
+$r=1$.
+
+For large $r$ and $p r$ small, \eqref{eq:tay} gives a drop at
+least $c p^4 r^4$. Indeed $|z_c|\lesssim p$, $|d|\asymp p$,
+$\arg d$ is small, and the quartic dominates the lower terms.
+When $p r$ lies between fixed positive constants there is uniform
+strict decay outside the bounded saddle region. This follows
+by compactness, including at $p=0$ where
+$-x^2/8+\log(2\cosh(x/2))$ has its strict maximum at zero
+on the real line. For $p r$ larger than a fixed constant the
+drop is at least $c p^2 r^2$ by Gaussian domination.
+Consequently the part with $|r-1|$ larger than a fixed small
+constant, relative to $|G_+|^{-1/2}$, is $O(e^{-cM})$.
+For instance in the intermediate region of length $O(1/p)$
+the relative contribution is at most $C\sqrt M\,p^{-1}e^{-cn}$
+and $M=np^4$.
+
+At $r=1$ use the scaled phase
+$(S(z_c+dr)-S_+)/p^4$ with parameter $M$. Its negative
+quadratic curvature $d^2G_+/p^4$ has uniformly positive real
+part. All higher derivatives needed are bounded on a fixed
+neighborhood. Put $v_0=\sqrt M(r-1)$ and expand the exponential
+of the cubic and higher terms through order $M^{-3/2}$ on
+$|v_0|\le M^{1/20}$. Taylor's formula bounds the remainder,
+including the Gaussian factor, by
+$C M^{-2}(1+|v_0|^{12})e^{-c v_0^2}$. The omitted tails are
+exponentially small in $M^{1/10}$. Odd terms integrate to zero.
+The Gaussian fourth and sixth moments give exactly \eqref{eq:amp}.
+The branch of the leading Gaussian integral follows from
+$d>0$ at real parameters. The proof on the negative half is
+identical after reversing $r$. Differentiated bounds follow by
+Cauchy's formula.
+\end{proof}
+
+\subsection{Labeling the roots}
+Set
+\begin{align}
+ V_n&=v+\frac{\log\cA_+-\log\cA_-}{2\pi\ii n}
+      =v+\frac{\psi}{n}+\frac{\omega}{n^2}
+           +O\left(\frac{1}{n M^2}\right),                     \label{eq:phasen}\\
+ \psi&=-\frac{\arg G}{2\pi},\qquad
+ \omega=\frac{\Im g_+}{\pi} .                                 \label{eq:psi}
+\end{align}
+The last expressions are on the real slice and are extended by
+the corresponding differences of the two analytic functions.
+The logarithms are determined by \eqref{eq:amp}, using the principal
+logarithms of $G_\pm$. In particular $\psi=O(1)$ and
+$\omega=O(p^{-4})$. Equation \eqref{eq:exact} factors as a
+nonzero holomorphic function times $\cos(n\pi V_n)$.
+On the real interval where $M$ is large enough we have
+$(V_n)_u=v_u+O(1/(np^3))\asymp p$. At $\pi$,
+$V_n=1/2$ exactly, since the real contour gives a constant phase
+$\pm\pi/2$ per factor on each half-line. Likewise $V_n=0$ at
+$u=0$ if $n(t-4)^2$ is large enough.
+
+\begin{proposition}\label{prop:labels}
+Put $v_k=(k+1/2)/n$ and $p_k=((t-4)^2+v_k)^{1/4}$ at a real
+base time $4\le t\le5$. If $0\le k<m$ and $M_k=np_k^4\ge K$
+for a sufficiently large absolute constant $K$, the root
+$u_{k,n}$ extends as a simple holomorphic root to a complex
+time disk of radius $c p_k^2$. There it satisfies
+$V_n(t,u_{k,n}(t))=v_k$ with the local branches above.
+Interpreting $\psi,\omega$ in coordinates $(t,v)$ via
+$u=X(t,v)$, we have
+\begin{align}
+ v(t,u_{k,n}(t))&=v_k-\frac{\psi(t,v_k)}{n}
+     +\frac{(\psi\psi_v-\omega)(t,v_k)}{n^2}
+                         +O(p_k^4 M_k^{-3}),                    \label{eq:vk}\\
+ u_{k,n}(t)&=X(t,v_k)+n^{-1}Y(t,v_k)+O(p_k^3 M_k^{-2}),\qquad
+          Y=-\psi X_v .                                         \label{eq:Xk}
+\end{align}
+These expansions can be differentiated with respect to $t$
+at cost $O(p_k^{-2})$ per derivative. In particular for
+$0\le j\le4$ and $M_k\ge K$,
+\begin{equation}\label{eq:wj}
+ \left|\partial_t^j (u_{k,n}'(t)^2)\right|
+                        \le C p_k^{2-2j}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Near the real point $(t,X(t,v_k))$, we have $p\asymp p_k$ by
+\eqref{eq:scales}. In the scaled phase coordinate the perturbation
+$V_n-v$ has size $O(1/n)$ and derivative in $v$ of size $O(1/M_k)$.
+The inverse near $v_k$ exists uniformly by contraction on a disk of
+radius $C/n$, throughout a smaller complex time disk.
+The inverse root is simple since $(V_n)_u\ne0$. At real parameters
+the label is fixed by counting backwards from $\pi$ using
+$V_n(\pi)=1/2$ and monotonicity. In detail, the constructed real
+root is in $(0,\pi)$ by monotonicity at $\pi$ and either
+$V_n(0)=0$ or $v_k\gg 1/n$ and $X(t,v_k)\asymp v_k/p_k$.
+In the latter case choose $K$ so large that the $O((np_k)^{-1})$
+displacement is smaller than half the distance to zero.
+The scale $M$ remains above the threshold all the way to $\pi$,
+so the half-integer phases count every real zero on this interval.
+The simple zero at $\pi$ for odd $n$ is excluded from the list.
+This proves the asserted identification. Expanding the inverse in
+\eqref{eq:phasen} gives \eqref{eq:vk}, since each $v$ derivative
+costs $O(p_k^{-4})$. Substitution into $X$ gives \eqref{eq:Xk}.
+Cauchy's formula, using $X=O(p_k^3)$ on the disk, proves the
+remaining claims.
+\end{proof}
+
+At $t=4$ there are absolute constants such that
+\begin{align}
+ u_{k,n}(4)&\asymp ((k+1)/n)^{3/4},                              \label{eq:rootbounds}\\
+ u_{k+1,n}(4)-u_{k,n}(4)&\asymp n^{-3/4}(k+1)^{-1/4}
+                                  \qquad(0\le k<m-1).            \label{eq:spacing}
+\end{align}
+For $k\ge K$ this follows from \eqref{eq:scales},
+\eqref{eq:vk} and $(V_n)_u\asymp p$. The distance from the last
+positive root to $\pi$ is comparable to $1/n$ by the same phase.
+For the finitely many smaller labels, the bound for $k=K$ puts
+$n^{3/4}u_{k,n}(4)$ in a fixed compact interval. Their limits stay
+away from zero and from one another by the simplicity of the roots
+of $F(0,\cdot)$, uniform convergence and $F(0,0)>0$.
+Adjusting constants covers the finitely many small $n$.
+Thus at $t=4$ all $n$ angular gaps are at least $c/n$.
+
+For every fixed real $Z\ge0$ the positive zeros of $F(Z,\cdot)$
+are an infinite sequence
+\[
+                 0<w_0(Z)<w_1(Z)<\cdots .
+\]
+In fact \eqref{eq:Xk} bounds $n^{3/4} u_{k,n}(4+Z/\sqrt n)$
+for each fixed $k$ with $k+1+Z^2$ sufficiently large, and hence
+also for the preceding indices. The same compactness and
+simplicity argument proves convergence for each label, with no
+missing roots by local uniform convergence. In a neighborhood of
+each such real $Z$ the convergence
+\begin{equation}\label{eq:pearceyroots}
+  w_{k,n}(Z):=n^{3/4}u_{k,n}(4+Z/\sqrt n)\ \longrightarrow\ w_k(Z)
+\end{equation}
+holds on a complex disk with all fixed derivatives by the simple
+root theorem. It is locally uniform along the positive real axis,
+including zero.
+
+\section{Counting the critical collisions}\label{sec:count}
+
+\subsection{Factoring off the simple roots}
+Fix $1\le R\le c_0\sqrt n$ with $c_0$ a small absolute constant.
+Write $\ell=\lceil K_1 R^2\rceil$, where $K_1$ is a sufficiently
+large absolute constant, chosen before $c_0$. We may assume
+$\ell\le m/2$ by taking $c_0$ small. Put
+\[
+            \rho=(R^2/n)^{3/2},\qquad d=4\sin^2(u/2).
+\]
+The letter $d$ is used here for the polynomial variable. There is a
+monic degree-$m$ polynomial $H_t$ with holomorphic coefficients
+such that
+\[
+ p_{n,t}(z)=(-1)^m z^m(z+1)^e H_t(2-z-z^{-1}),\qquad
+ Q_n(t,u)=(-1)^m e^{nt/8}(2\cos(u/2))^e H_t(d).
+\]
+This follows by reciprocity after division by $(z+1)^e$.
+A root $d_j$ of $H_t$ corresponds to the quadratic
+$z^2+(d_j-2)z+1$. Its discriminant is $d_j(d_j-4)$, and the
+resultant of two such monic quadratics is $(d_i-d_j)^2$.
+Thus up to a nonzero constant
+\begin{equation}\label{eq:pairdisc}
+   \Disc p_{n,t}=H_t(0) H_t(4)^{1+2e}(\Disc H_t)^2 .
+\end{equation}
+
+Throughout $|Z|\le4R$ take $t=4+Z/\sqrt n$.
+For $\ell\le k<m$ the continuation in
+Proposition~\ref{prop:labels} from $t=4$ applies, and
+\[
+ d_k(t)=4\sin^2(u_{k,n}(t)/2),\qquad
+       |d_k(t)|\gtrsim ((k+1)/n)^{3/2}.
+\]
+Indeed the displacement of $u_{k,n}$ is
+$O(p_k R/\sqrt n)=O(p_k^3 R/\sqrt{k+1})$ with the base scale at
+$t=4$. It is a small fraction of $u_{k,n}(4)$ if $K_1$ is large.
+Each $d_k$ stays simple and distinct. Simplicity is inherited from
+the spatial root, and two branches meeting at a simple root would
+agree by analytic continuation. No $H_t$ root can equal 4 on
+this disk. At $u=\pi$ the phase $V_n$ is identically $1/2$ by
+analyticity, with nonzero $u$ derivative. Thus $Q_n$ at $\pi$
+is either nonzero or has only its fixed simple zero.
+It follows that on the disk the zeros of $D_n$ equal those of
+\begin{equation}\label{eq:coredisc}
+    \mathcal B_Z(0)(\Disc \mathcal B_Z)^2,\qquad
+    \mathcal B_Z(\zeta)=\rho^{-\ell}
+       \frac{H_t(\rho\zeta)}
+            {\prod_{k=\ell}^{m-1}(\rho\zeta-d_k(t))}.
+\end{equation}
+Here $\mathcal B_Z$ is a monic polynomial of degree $\ell$ and depends
+holomorphically on $Z$. The equality of divisors follows from
+\eqref{eq:disc} and \eqref{eq:pairdisc}, since the factored roots
+are simple, the mutual resultants are nonzero and $\Re t>0$.
+
+\subsection{A bound for the remaining polynomial}
+For $|\zeta|\le1$ choose $u$ such that
+$4\sin^2(u/2)=\rho\zeta$, $|u|\lesssim\sqrt\rho$.
+Then $n^{3/4}|u|\lesssim R^{3/2}$. We have a nonzero
+holomorphic scalar $A_n(Z)$ satisfying
+\begin{equation}\label{eq:divide}
+ \frac{Q_n(t,u)}{2^n n^{1/4}}
+    = A_n(Z)\,(\cos(u/2))^e\, \mathcal B_Z(\zeta)
+         \prod_{k=\ell}^{m-1}(1-\rho\zeta/d_k(t)).
+\end{equation}
+The modulus of the last product lies between $e^{-C\ell}$
+and $e^{C\ell}$. Indeed the individual ratios are
+$O(R^3(k+1)^{-3/2})$, uniformly at most $1/2$ by increasing
+$K_1$, and their sum is $O(R^2)$.
+At $Z=0$ the roots $\zeta_k=d_k(4)/\rho$, $0\le k<\ell$, satisfy
+\begin{align}
+ |\zeta_k|&\asymp ((k+1)/\ell)^{3/2},\\
+ |\zeta_j-\zeta_k|&\gtrsim ((j-k)/\ell)^{3/2}\qquad (j>k).
+\end{align}
+For the second assertion use \eqref{eq:spacing} and
+$\dd d/\dd u=2\sin u\asymp u$ in the indicated range, where
+$u$ is small by our choice of $c_0$. Each successive difference
+is at least $c(k+1)^{1/2}/\ell^{3/2}$ and summation proves the
+claim. Factorial bounds now give
+\[
+ e^{-C\ell}\le |\mathcal B_0(0)|\le e^{C\ell},\qquad
+           |\Disc \mathcal B_0|\ge e^{-C\ell^2}.
+\]
+At $\zeta=0$, \eqref{eq:divide} and
+$\cF_n(0,0)\to F(0,0)>0$ give $|\log|A_n(0)||\le C\ell$.
+By \eqref{eq:criticalbound},
+\begin{equation}\label{eq:monic}
+ \max_{|\zeta|\le1}|\mathcal B_Z(\zeta)|
+   \le \exp(C\ell)\,|A_n(0)/A_n(Z)| \qquad (|Z|\le 4R).
+\end{equation}
+The left side is at least one by monicity. Thus the logarithm
+of the right side is a nonnegative harmonic function of $Z$,
+with value $C\ell$ at zero. Harnack's inequality bounds it by
+$3C\ell$ on $|Z|\le2R$.
+
+By Jensen's formula the Mahler measure
+$\prod_{\mathcal B_Z(\zeta)=0}\max(1,|\zeta|)$ is at most $e^{3C\ell}$
+there. Each root difference is bounded by twice the two
+corresponding factors of this product multiplied together.
+Consequently
+\[
+ |\mathcal B_Z(0)(\Disc \mathcal B_Z)^2|\le e^{C'\ell^2}\quad(|Z|\le2R)
+\]
+and its value at zero has modulus at least $e^{-C'\ell^2}$.
+Jensen's formula in $Z$ and \eqref{eq:coredisc} give
+\begin{equation}\label{eq:countfinite}
+               N_{\cC_n}(R)\lesssim \ell^2\lesssim R^4 .
+\end{equation}
+In particular, for fixed $R$ every multiple spatial root in
+$|Z|\le R$ has $|d|\le \rho e^{3C\ell}$. Choosing its representative
+modulo $2\pi$ nearest zero gives
+\begin{equation}\label{eq:local}
+                 |u|\le C_R n^{-3/4}.
+\end{equation}
+Indeed $|\sin(u/2)|^2=\sin^2(\Re u/2)+\sinh^2(\Im u/2)$.
+
+For $R\ge c_0\sqrt n$ the sum of the absolute coefficients of
+$p_{n,t}$ is at most $\exp(C n(1+R/\sqrt n))$ on $|Z|\le2R$.
+The same Mahler measure bound for the discriminant gives
+\[
+        |\Disc p_{n,t}|\le\exp(C n^2(1+R/\sqrt n)).
+\]
+At $Z=0$ the lower bound $\exp(-C n^2)$ follows from the minimum
+angular gap $c/n$ proved after \eqref{eq:spacing}. Indeed the
+chord between roots at cyclic index distance $j$ is at least
+$c'j/n$, so the negative logarithms sum to $O(n^2)$.
+Jensen's formula for the full discriminant, whose zero divisor
+dominates that of $D_n$ by \eqref{eq:disc}, gives
+$N_{\cC_n}(R)\lesssim n^2+n^{3/2}R\lesssim R^4$.
+
+\subsection{Passage to the limiting divisor and product}
+The nonzero Jacobian in \eqref{eq:pearcey} implies that each
+limiting collision $(\xi,w)$ is isolated and is approximated
+by a unique solution of $\cF_n=(\cF_n)_w=0$ in a small fixed
+neighborhood. This follows, for example, by subtracting the
+equations multiplied by the inverse limiting Jacobian from the
+variables and applying the contraction principle on a small ball.
+Consequently \eqref{eq:local}, applied over a slightly larger
+parameter disk, bounds the spatial coordinates of all limiting
+collisions over any compact set. Only finitely many isolated
+solutions of these closed equations occur in that compact box.
+Conversely, every sequence of finite collisions with bounded $Z$
+has a subsequence converging in the scaled coordinates to a
+limiting solution, by \eqref{eq:local}.
+
+At an approximating pair both $(\cF_n)_{ww}$ and $(\cF_n)_Z$
+are nonzero. Local factorization at this double root into a unit
+and a monic quadratic, after a translation of the spatial variable,
+gives a simple zero of the discriminant in $Z$ because the constant
+coefficient of the quadratic has nonzero derivative. Exponentiation
+is locally biholomorphic and the factors for distinct spatial points
+have nonzero mutual resultants. The prefactor in \eqref{eq:disc}
+is nonzero and regular in a fixed critical disk for large $n$.
+Each spatial point therefore contributes exactly one, proving
+local convergence of the divisors with multiplicity and the
+upper bound for $N_{\cC}$. In particular all $\cC_n$ and $\cC$
+avoid a common neighborhood of zero.
+
+The function $D_n$ is entire of order at most one. Hadamard
+factorization, with the Taylor polynomial of its logarithm
+through degree four removed, gives exactly the product of the
+$E_4(Z/\xi)$ over $\xi\in\cC_n$. Indeed the additional corrections
+from the genus-one factors are absolutely summable.
+For either divisor the upper bound gives
+\[
+        \sum_{\substack{\xi\in\cZ\\|\xi|>R}}|\xi|^{-5}
+                     \lesssim R^{-1}\qquad(R\ge1).
+\]
+Since $\log E_4(z)=O(|z|^5)$ near zero, the tails tend to one
+uniformly on every compact set and uniformly in $n$. The local
+convergence of the divisors now proves \eqref{eq:product}.
+
+\section{Velocities and the signed fourth moment}
+For $0\le j\le4$ introduce the real functions
+\[
+ a_j(t,v)=\partial_t^j(X_t^2),\qquad
+ b_j(t,v)=\partial_t^j(2 X_t Y_t),\qquad
+ Y=-\psi X_v ,
+\]
+where all time derivatives are at fixed phase coordinate $v$.
+We abbreviate $a_j(4,v),b_j(4,v)$ as $a_j(v),b_j(v)$.
+These lower-case symbols are unrelated to the real and imaginary
+parts $a,b$ of $A$. From Proposition~\ref{prop:labels}, uniformly
+for $k+1\ge K+1$,
+\begin{equation}\label{eq:velsq}
+ \left.\partial_t^j(u_{k,n}'(t)^2)\right|_{t=4}
+  = a_j(v_k)+n^{-1}b_j(v_k)
+        +O(v_k^{(1-j)/2}(k+1)^{-2}).
+\end{equation}
+This uses $X=O(p_k^3)$ and $Y=O(p_k^{-1})$ on the complex
+time disk and Cauchy's formula. Similarly, at $t=4$,
+\begin{equation}\label{eq:symb}
+ |a_j^{(l)}(v)|\lesssim_l v^{(1-j)/2-l},\qquad
+ |b_j^{(l)}(v)|\lesssim_l v^{-(1+j)/2-l}\qquad(l\ge0).
+\end{equation}
+Both functions vanish quadratically at $v=1/2$, since
+$X(t,1/2)=\pi$ and $\psi(t,1/2)=0$.
+
+\subsection{The local coefficients}
+We compute the constants in
+\begin{align}
+ a_j(v)&=v^{(1-j)/2}(\alpha_j+O(v^{1/2})),\\
+ b_j(v)&=v^{-(1+j)/2}(\beta_j+O(v^{1/2})).                \label{eq:coeffs}
+\end{align}
+Set $c_*=\sqrt3/(8\pi)$,
+$\lambda=(v/c_*)^{1/4}$ and $\sigma=(t-4)/\lambda^2$.
+For small $v$ write $A=\lambda(\mathfrak a+\ii\mathfrak b)$
+at the inverse phase $X(t,v)$. The exact saddle equations near
+the cusp are
+\begin{equation}\label{eq:localmodel}
+  2\operatorname{artanh} A-tA/2=\ii X(t,v),\qquad
+  S_+=\log2-\tfrac12\log(1-A^2)-tA^2/8 .
+\end{equation}
+Use the real part of the first and the imaginary part of the
+second, fixing $\Im S_+=\pi v$. After dividing by $\lambda^3$
+and $\lambda^4$ respectively, the equations are real analytic
+in $\lambda^2,\sigma,\mathfrak a,\mathfrak b$. At $\lambda=0$
+and $\mathfrak a>0$ they reduce to
+\[
+ \mathfrak a^2=3\mathfrak b^2+3\sigma/4,\qquad
+ \mathfrak a\mathfrak b(2\mathfrak b^2+\sigma/2)=\sqrt3/8 .
+\]
+At $\sigma=0$ their solution is
+$(\mathfrak a,\mathfrak b)=(\sqrt3/2,1/2)$ and the Jacobian is
+nonsingular. The scaled real saddle tends to this point by
+\eqref{eq:scales} and the equations. Its leading values for
+$\sigma$ near zero are
+\[
+ \mathfrak a=\frac{\sqrt3}{2\sqrt h}+O(\lambda^2),\qquad
+ \mathfrak b=\frac{h^{3/2}}2+O(\lambda^2),\qquad
+                  h=h(\sigma),\quad h^4+\sigma h=1,\quad h(0)=1 .
+\]
+The errors are analytic in $\lambda^2,\sigma$ and can be
+differentiated any fixed number of times in $\sigma$.
+
+Since $X_t=-b/2$ and $Y=\arg G/a$,
+\[
+ X_t=-\frac{\lambda}4 h^{3/2}+O(\lambda^3),\qquad
+ Y=\lambda^{-1}J(\sigma)+O(\lambda),\qquad
+ J(\sigma)=\frac{2\sqrt h}{\sqrt3}\arctan(\sqrt3 h^2).
+\]
+Here $4G/\lambda^2=1/(2h)+\ii\sqrt3 h/2+O(\lambda^2)$.
+Thus \eqref{eq:coeffs} holds with
+\begin{align}
+ \alpha_j&=\frac{c_*^{(j-1)/2}}{16}
+                         \left.\partial_\sigma^j(h^3)\right|_0,\\
+ \beta_j&=-\frac{c_*^{(j+1)/2}}2
+                   \left.\partial_\sigma^j(h^{3/2}J'(\sigma))\right|_0 .
+                                                               \label{eq:ab}
+\end{align}
+In particular, using $\partial_\sigma=-h^2(3h^4+1)^{-1}\partial_h$,
+\begin{equation}\label{eq:ablog}
+           \alpha_3=\frac{3\sqrt3}{2048\pi},\qquad
+           \beta_1=\frac{\sqrt3}{512\pi}.
+\end{equation}
+
+\subsection{Logarithmic derivatives on the positive axis}
+Use the scaled real roots from \eqref{eq:pearceyroots} and put
+\[
+    L_{j,k,n}(Z)=\partial_Z^j(w_{k,n}'(Z)^2),\qquad
+    L_{j,k}(Z)=\partial_Z^j(w_k'(Z)^2).
+\]
+In particular
+\begin{equation}\label{eq:Lscale}
+   L_{j,k,n}(Z)=n^{(1-j)/2}
+           \partial_t^j(u_{k,n}'(t)^2)\big|_{t=4+Z/\sqrt n}.
+\end{equation}
+For $j\le4$, \eqref{eq:wj} and compact convergence give
+\begin{equation}\label{eq:Lbd}
+       |L_{j,k,n}(Z)|\le C (k+1+Z^2)^{(1-j)/2},
+                    \qquad 0\le Z\le\sqrt n .
+\end{equation}
+The finitely many labels with $k+1+Z^2$ bounded only require
+compact real intervals and hence are covered by \eqref{eq:pearceyroots}.
+By \eqref{eq:velsq} and \eqref{eq:coeffs}, for $k\ge K$,
+\begin{equation}\label{eq:L3}
+ L_{3,k,n}(0)
+  =\frac{\alpha_3}{k+1/2}
+        +O((k+1)^{-2}+n^{-1/2}(k+1)^{-1/2}).
+\end{equation}
+The errors have bounded sum over $0\le k<m$.
+
+Set $\Pi_n(Z)=D_n(Z)\exp(-\sum_{j=0}^4 C_{j,n} Z^j/j!)$.
+For $0\le Z\le\sqrt n$ this function is positive.
+By \eqref{eq:energy}, \eqref{eq:T} and \eqref{eq:Lscale},
+\[
+  (\log\Pi_n)^{(4)}(Z)
+      =4\sum_{k=0}^{m-1}(L_{3,k,n}(Z)-L_{3,k,n}(0))+O(1),
+\]
+where the elementary term from $-N\log(e^s-1)$ has bounded
+fourth $Z$ derivative. For $2\le Z\le c\sqrt n$ with small
+fixed $c$, the sum of $|L_{3,k,n}(Z)|$ over $k\le Z^2$ is
+bounded by \eqref{eq:Lbd}. The sum of $L_{3,k,n}(0)$ on this
+range is $2\alpha_3\log Z+O(1)$. For $k>Z^2$ the difference is
+$O(Z(k+1)^{-3/2})$ by \eqref{eq:Lbd} at $j=4$.
+Consequently
+\begin{equation}\label{eq:logder4}
+        (\log\Pi_n)^{(4)}(Z)=-8\alpha_3\log Z+O(1)
+                     \qquad(2\le Z\le c\sqrt n).
+\end{equation}
+
+The same estimate holds for $\cP$ on the whole positive ray
+$Z\ge2$ by \eqref{eq:product}. Indeed the nonreal divisor gives
+a positive product on that ray. More precisely, since the
+elementary fourth derivative varies by $o(1)$ on each fixed
+compact interval, the limiting logarithmic derivative satisfies
+\begin{equation}\label{eq:logderexact}
+        (\log\cP)^{(4)}(Z)
+           =4\sum_{k=0}^\infty(L_{3,k}(Z)-L_{3,k}(0))
+                   \qquad (Z\ge0)
+\end{equation}
+by the summable difference bound and local convergence.
+The constants on $0\le Z\le 2$ are uniformly bounded for both
+families. Integrating four times, with zero initial data through
+degree three, gives for $\Pi=\Pi_n$ or $\cP$ in the respective
+ranges
+\begin{equation}\label{eq:realgrowth}
+         \log\Pi(Z)=-\frac{\alpha_3}{3} Z^4\log Z+O(Z^4).
+\end{equation}
+
+\subsection{Recovery of a signed count}
+For either product and every $R\ge2$ we claim
+\begin{equation}\label{eq:radial}
+ \int_1^2 \log|\Pi(Rx)|\,\dd x
+       =\frac{R^4}{4}\left(\int_1^2 x^4\,\dd x\right)
+           \sum_{\substack{\xi\in\cZ\\|\xi|\le R}}\xi^{-4}
+               +O(R^4).
+\end{equation}
+The sum is real by conjugation. For $|\xi|>4R$ the logarithms
+of the primary factors cost $O(R^4)$ altogether by the fifth
+moment tail. For the remaining zeros the terms of degrees one
+through three cost $O(R^4)$ by dyadic summation of the upper
+count. Each residual logarithm satisfies
+\[
+ \int_1^2|\log |1-Rx/\xi||\,\dd x
+                  \le C+\log_+(R/|\xi|).
+\]
+To see this, separate the constant $\log(R/|\xi|)$ and integrate
+the logarithm of the distance to $\xi/R$ over the fixed interval.
+Again the combined cost is $O(R^4)$. Replacing $4R$ by $R$ in
+the fourth term has the same error. This proves \eqref{eq:radial}.
+Combining with \eqref{eq:realgrowth} and reducing the constant
+$c$ for finite $n$ yields \eqref{eq:fourthmoment} since
+$4\alpha_3/3=\sqrt3/(512\pi)$.
+
+Subtract \eqref{eq:fourthmoment} at $R$ and $R/B$, for a
+sufficiently large fixed $B$. The modulus of the difference is
+at least one as soon as $R/B\ge2$. Each term has modulus at most
+$B^4/R^4$, giving both lower counting bounds. The signed sums
+also show that genus three factors in radial order cannot give
+a locally convergent normalized product, as seen from their
+fourth logarithmic derivatives at zero. For lower genus the
+same obstruction applies.
+
+For $|z|\le1$ use the same splitting in $\log|\cP(Rz)|$.
+The estimate for the absolute logarithm on $[1,2]$ holds also
+in area integral over the unit disk in $z$. Pointwise the
+positive part is bounded by $\log(1+R/|\xi|)$. It follows that
+\[
+ \frac{\log|\cP(Rz)|}{R^4\log R}
+           \longrightarrow -\frac{\sqrt3}{2048\pi}\Re(z^4)
+                         \quad\text{in }L^1(|z|\le1),
+\]
+and the upper bound by the right hand side plus $O(1/\log R)$
+holds pointwise. The essential supremum of the limit is
+$\sqrt3/(2048\pi)$. The maximum principle and convergence of
+the integrals over fixed neighborhoods of a maximizing point
+give the asserted maximum modulus asymptotic. This completes
+the proof of Theorem~\ref{th:main}.
+
+\section{The normalization constants}\label{sec:constants}
+\subsection{The first four derivatives}
+For an integrand $f(v)=d/v+O(v^{-1/2})$ define
+\[
+     \fp\int_0^{1/2}f(v)\,\dd v
+       =\lim_{\epsilon\downarrow0}\left(
+         \int_\epsilon^{1/2}f(v)\,\dd v+d\log\epsilon\right).
+\]
+This equals the ordinary integral when $d=0$. Use the coefficients
+in \eqref{eq:coeffs} and \eqref{eq:ab} to put
+\[
+ I_j=\fp\int_0^{1/2} a_j(v)\,\dd v\quad(0\le j\le3),
+ \qquad J_j=\fp\int_0^{1/2} b_j(v)\,\dd v\quad(0\le j\le1).
+\]
+For $0\le j\le3$ define
+\begin{align}
+ \Delta_j&=\sum_{k=0}^\infty
+      \left(L_{j,k}(0)-\int_k^{k+1} f_j(x)\,\dd x\right),\\
+ f_0(x)&=\alpha_0 x^{1/2}+\beta_0 x^{-1/2},&
+ f_1(x)&=\alpha_1+{\bf1}_{x\ge1}\beta_1/x,\nonumber\\
+ f_2(x)&=\alpha_2 x^{-1/2},&
+ f_3(x)&={\bf1}_{x\ge1}\alpha_3/x.\nonumber
+\end{align}
+The sums are absolutely convergent, as will follow in the proof.
+The constants in Theorem~\ref{th:centers} for positive orders are
+\begin{align*}
+ A_1&=1/24+4I_0,& B_1&=-1/8+4J_0,& E_1&=4\Delta_0,\\
+ A_2&=1/32+4I_1,&&& E_2&=-1/32+4J_1+4\Delta_1,\\
+ A_3&=-1/64+4I_2,&&& E_3&=4\Delta_2,\\
+ &&&& E_4^*&=3/256+4I_3+4\Delta_3 .
+\end{align*}
+
+To prove these formulas, the contribution of $S_n$ to
+$C_{j+1,n}$ equals $4\sum_{k=0}^{m-1} L_{j,k,n}(0)$ by
+\eqref{eq:energy}. We compare each summand without the factor four
+to a cell integral on $k\le x\le k+1$. With $d_j=(1-j)/2$, the
+integrand is
+\begin{equation}\label{eq:cells}
+ n^{d_j}a_j(x/n)+{\bf1}_{j\le1} n^{d_j-1}b_j(x/n),
+\end{equation}
+except that on the first cell we omit the $a_3$ term when $j=3$
+and the $b_1$ term when $j=1$.
+For fixed $k$ the integrals converge to those of $f_j$ by
+\eqref{eq:coeffs}, with integrable domination.
+For $k\ge K$ the error in replacing the summand by its
+corresponding integral is $O((k+1)^{-3/2})$ uniformly in $n$.
+Indeed \eqref{eq:velsq} after scaling has remainder
+$O((k+1)^{d_j-2})$. The omitted $b_j$ term for $j\ge2$ is
+$O((k+1)^{d_j-1})$, and the midpoint rule errors for the terms
+retained are $O((k+1)^{d_j-2})$ by \eqref{eq:symb}.
+Thus the sum of the differences tends to $\Delta_j$ by
+\eqref{eq:pearceyroots} and dominated convergence. For odd $n$
+the missing half-cell between $m$ and $n/2$ contributes $o(1)$
+to the integrals, since both functions vanish quadratically at
+$1/2$.
+
+Consequently the sums of $L_{j,k,n}(0)$, in order $j=0,1,2,3$,
+are respectively
+\begin{align*}
+ &n^{3/2}I_0+n^{1/2}J_0+\Delta_0+o(1),\\
+ &nI_1+\beta_1\log n+J_1+\Delta_1+o(1),\\
+ &n^{1/2}I_2+\Delta_2+o(1),\\
+ &\alpha_3\log n+I_3+\Delta_3+o(1).
+\end{align*}
+The elementary terms from \eqref{eq:T}, in the same order, are
+\[
+ n^{3/2}/24-\sqrt n/8,\qquad
+ n/32-1/32,\qquad -\sqrt n/64,\qquad 3/256
+\]
+up to additive $o(1)$, by Taylor expansion of
+$\log((e^s-1)/s)$ at zero. This proves all four formulas,
+including the coefficients of the logarithms by \eqref{eq:ablog}.
+
+\subsection{The value at the center}
+At $t=4$ use the real phase coordinate $v$ throughout, so
+$u=X(4,v)$. Put
+\begin{align*}
+  R(v)&=\Re S_+,\qquad
+  B(v)=\log\frac{a}{\sqrt{4|G|}},\\
+  J_*(v)&=B(v)-\psi(v)R'(v),\\
+  K_*(v)&=\Re g_++\psi'(v)-\psi(v)B'(v)
+     +(\psi(v)\psi'(v)-\omega(v))R'(v)+\tfrac12\psi(v)^2R''(v).
+\end{align*}
+The primes in this subsection denote derivatives in $v$.
+At the cut we have
+\begin{align}
+ R(v)&=\log2-\frac{\pi}{\sqrt3}v+O(v^{3/2}),\\
+ J_*(v)&=j_*+O(v^{1/2}),\qquad
+        j_*=\log(\sqrt3/2)-\pi/(6\sqrt3),\\
+ K_*(v)&=k_*/v+O(v^{-1/2}),\qquad k_*=-7\sqrt3/(96\pi).
+                                                               \label{eq:Kcut}
+\end{align}
+The expansions can be differentiated termwise with each derivative
+costing a factor $O(v^{-1})$. To check them, at $\sigma=0$
+we have $A=\lambda e^{\ii\pi/6}+O(\lambda^3)$ and $G=A^2/4$.
+By \eqref{eq:localmodel}, $R=\log2+\Re(A^4)/4+O(\lambda^6)$.
+Also $B=\log(\sqrt3/2)+O(\lambda^2)$ and
+$\psi=-1/6+O(\lambda^2)$. The derivatives
+\[
+ S'''(z_+)=-A(1-A^2)/4,\qquad
+ S^{(4)}(z_+)=-(1-A^2)(1-3A^2)/8
+\]
+give $g_+=7/(12A^4)+O(|A|^{-2})$ by \eqref{eq:amp}.
+Only $\Re g_+-\omega R'$ contributes to order $\lambda^{-4}$
+in $K_*$, and it gives $-7/(12\lambda^4)$. Since
+$v=c_*\lambda^4$, the formulas follow. The differentiable errors
+follow from the analyticity in $\lambda^2$ established above.
+
+Let
+\begin{align}
+ \Delta_*=\sum_{k=0}^\infty\Big(
+     &\log|F_w(0,w_k(0))|+\frac{\pi}{\sqrt3}(k+1/2)-j_*
+     -\int_k^{k+1}{\bf1}_{x\ge1}\frac{k_*}x\,\dd x\Big).
+                                                               \label{eq:Dstar}
+\end{align}
+Then the remaining constants in Theorem~\ref{th:centers} are
+\begin{align*}
+  A_0&=2\int_0^{1/2} R(v)\,\dd v-\frac12,\qquad
+  B_0=2\int_0^{1/2}J_*(v)\,\dd v,\\
+  E_0&=-\frac{\pi}{12\sqrt3}
+       +2\fp\int_0^{1/2}K_*(v)\,\dd v+2\Delta_* .
+\end{align*}
+
+To prove the formula, for each positive label write
+\[
+      D_k=\log|(\partial_u Q_n)(4,u_{k,n}(4))|.
+\]
+At a root governed by Proposition~\ref{prop:labels},
+\[
+ |(\partial_u Q_n)(4,u)|=
+  \frac{2n\pi}{\sqrt t}e^{n\Re S_+}|\cA_+|\, (V_n)_u
+                                  \qquad(t=4).
+\]
+In the phase coordinate of the actual root the logarithm
+therefore equals
+\[
+    nR+\log n+B+n^{-1}(\Re g_++\psi')+O(M^{-2})
+\]
+by \eqref{eq:phasen}. Substituting \eqref{eq:vk} gives
+\begin{equation}\label{eq:rootD}
+     D_k=nR(v_k)+\log n+J_*(v_k)+n^{-1}K_*(v_k)
+                   +O((k+1)^{-2})\qquad(k\ge K).
+\end{equation}
+Indeed in shifting the argument of $nR$, three derivatives in
+$v$ cost at most $O(nv^{-2})$ before multiplication by the
+cubed shift. For all other terms the estimates in
+\eqref{eq:Kcut} and the preceding expansions suffice.
+For odd $n$ the same computation holds at the additional root
+$u=\pi$ with $v_k=1/2$, denoting the logarithm of the derivative
+magnitude by $D_{\rm end}$.
+
+For fixed $k$, by \eqref{eq:pearceyroots} the difference
+$D_k-n\log2-\log n$ tends to $\log|F_w(0,w_k(0))|$.
+Subtract from $D_k$ the quantity
+\[
+ nR(v_k)+\log n+J_*(v_k)
+       +{\bf1}_{k\ge1}\int_{k/n}^{(k+1)/n}K_*(v)\,\dd v
+\]
+where the integral for $k=0$ is omitted. The difference tends
+to the summand in \eqref{eq:Dstar}. It is $O((k+1)^{-2})$
+uniformly for $k\ge K$ by \eqref{eq:rootD} and the midpoint
+rule, since $K_*''(v)=O(v^{-3})$. Thus the total residual tends
+to the absolutely convergent $\Delta_*$. The sum of the retained
+integrals equals $k_*\log n+\fp\int_0^{1/2}K_*+o(1)$.
+
+For the leading terms use midpoint quadrature, adding half the
+endpoint value if $e=1$. We have
+\begin{align*}
+ \sum_{k=0}^{m-1} n R(v_k)+\frac e2 nR(1/2)
+   &=n^2\int_0^{1/2}R(v)\,\dd v
+       -\frac{R'(1/2)-R'(0)}{24}+o(1),\\
+ \sum_{k=0}^{m-1}J_*(v_k)+\frac e2 J_*(1/2)
+   &=n\int_0^{1/2}J_*(v)\,\dd v+o(1).
+\end{align*}
+For the first line $R''$ is integrable by the expansion at the
+cut. On full cells the scaled midpoint error tends to
+$-\int R''/24$, first for continuous $R''$ by Taylor's formula
+and then for integrable $R''$ by approximation in $L^1$, since
+the absolute scaled error is at most $C\int|R''|$.
+The last half-cell for odd $n$ has error $o(1)$ since
+$R'(1/2)=0$ by \eqref{eq:dv}. The second line follows in the
+same way by approximation of the integrable first derivative.
+Also $R'(0)=-\pi/\sqrt3$.
+
+At every root the modulus of $(\partial_u Q_n)(4,u)$ is $e^{n/2}$
+times that of $p_{n,4}'(e^{\ii u})$. The product over the latter
+is the absolute discriminant, so
+\[
+             S_n(4)=2\sum_{k=0}^{m-1} D_k+e D_{\rm end}-n^2/2,
+\]
+omitting the endpoint term for even $n$. The $n\log n$ term
+cancels in \eqref{eq:T}. Combining the formulas, and noting
+$2k_*=-7\sqrt3/(48\pi)$, proves the remaining assertion of
+Theorem~\ref{th:centers}.
+
+
+\section{Expansion of the limiting determinant in a sector}
+\label{sec:sector}
+
+We prove Theorem~\ref{th:sector}. Put $h=t-4=Z/\sqrt n$.
+First take $h>0$ small, $Z$ larger than a sufficiently large
+absolute constant. We will also work with $h$ in a small sector
+about the positive axis, with $|h|$ small and $|Z|$ large.
+All constants in fixed-order estimates are independent of $Z,n$
+in this range. The sector can be taken independent of the expansion
+order. All coefficient functions use the same scaled saddle
+neighborhoods, while the error constants and the threshold for
+$|Z|$ may depend on the order. For an even function of the angle write
+\[
+            \langle f\rangle=\frac1\pi\int_0^\pi f(u)\,\dd u .
+\]
+Every expression involving real or imaginary parts of analytic
+functions is first written at real parameters. We use its
+analytic continuation at complex parameters by taking the
+half-sum or the difference divided by $2\ii$ of the two
+conjugate branches. The local constructions of
+Lemma~\ref{lem:two} give these continuations.
+
+\subsection{The logarithm sampled at all the roots}
+
+Write $R=\Re S_+$, and use the exact amplitude on the positive
+half of the line in the proof of Lemma~\ref{lem:two} to define
+\[
+ e=\frac1n\log(\cA_+/\sqrt t),\quad
+ a_n=a+2\Im e_u=2\pi(V_n)_u,\qquad
+ \mathcal B_n=R+\Re e.
+\]
+Here $a=\Re A$. Only in this section $e$ without an exponent
+denotes this amplitude correction, independently of the parity
+of $n$. At real parameters the map $u\mapsto 2\pi V_n(t,u)$
+is an increasing diffeomorphism of $[0,\pi]$ onto itself,
+since $M=np^4\ge Z^2$ everywhere. By \eqref{eq:exact}, with
+the odd-degree endpoint included, the magnitude of the angular
+derivative at each zero of $Q_n$ is $n a_n e^{n \mathcal B_n}$. If
+\[
+      B(n,t)=(L+N)t/n-N\log(e^{t/n}-1),
+\]
+we therefore have
+\begin{equation}\label{eq:sample}
+\begin{aligned}
+ T_n(t/n)-B(n,t)&=n^2\left(\frac1n\sum_{k=0}^{n-1}
+          f_n((k+1/2)/n)-t/8\right),\\
+ f_n(v)&=\left(\mathcal B_n+\frac1n\log a_n\right)(t,V_n^{-1}(t,v)).
+\end{aligned}
+\end{equation}
+Here $V_n^{-1}$ is the inverse in the angle, and $f_n$ is
+extended from $[0,1/2]$ by reflection and periodicity.
+Indeed $|Q_{n,u}|=e^{nt/8}|p_{n,t}'|$ at the roots,
+and the $n\log n$ term cancels. The even extensions at both
+endpoints are smooth. At $u=0$ changing $u$ to $-u$ conjugates
+the positive saddle, and at $u=\pi$ changing $\pi+u$ to
+$\pi-u$ does the same with a shift of $\ii\pi$ in the action.
+These identities follow from the integral split in
+Lemma~\ref{lem:two} by reflection of the line. In particular
+$V_n$ is odd at zero and $V_n-1/2$ is odd at $\pi$.
+
+All statements in \eqref{eq:sample} continue to $|\arg h|<\theta$
+for a sufficiently small fixed $\theta>0$. To see this, start at
+$t_0=4+|h|$, and for each $v\in[0,1/2]$ use the polydisk of
+\eqref{eq:disks} at its real inverse. Its time radius is at least
+$c|h|$. In the coordinates $(t,v)$ the inverse of $V_n$ exists
+on the same reduced disks of radii $c p^2,c p^4$ as in
+Proposition~\ref{prop:labels}, which used only a local inverse
+and applies to continuous $v$ here. The branches agree wherever
+the underlying real intervals overlap, by analytic uniqueness.
+At each grid point we obtain a simple root in the local angle
+coordinate. Distinct roots cannot meet while these branches are
+simple, by local uniqueness and continuation back to real time.
+The logarithms of $a_n$ are well defined by $a_n\asymp p$ at
+the center and the analytic bounds on smaller disks. This also
+proves nonvanishing of $D_n(Z)$ and justifies analytic continuation
+of the logarithm from the positive real axis.
+
+The angular estimates of Section~\ref{sec:phase} give
+$R_u=-b/2=O(p)$, $\partial_u e=O(1/(np^3))$ and
+$\partial_u\log a_n=O(p^{-3})$, by Cauchy's formula on
+smaller disks. The inverse derivative is $O(1/p)$, so for
+each fixed $k\ge1$,
+\[
+  \left|f_n^{(k)}(v)\right|\lesssim_k p^{4-4k}
+                         \asymp (|h|^2+v)^{1-k}
+                       \qquad(0\le v\le1/2).
+\]
+We use $p$ at the real base point in complex estimates.
+For $k>2$ the $L^1$ norm is $O_k(|h|^{4-2k})$.
+Bounding the Fourier coefficients by integration by parts, only
+multiples of $n$ contribute to the error of the shifted grid.
+After multiplication by $n^2$ the error is $O_k(|Z|^{4-2k})$.
+Changing variables in the continuous average at real parameters
+and then continuing in $t$ proves
+\begin{equation}\label{eq:meanenergy}
+ T_n(t/n)-B(n,t)
+       =n^2\left(\langle a_n \mathcal B_n\rangle-t/8\right)
+              +n\langle a_n\log a_n\rangle+O_k(|Z|^{4-2k}) .
+\end{equation}
+
+
+\subsection{A uniform expansion down to the critical scale}
+
+The proof of Lemma~\ref{lem:two}, with the Gaussian expansion
+taken further, gives for every fixed $m\ge2$
+\begin{equation}\label{eq:elocal}
+ e=\sum_{j=1}^m n^{-j}c_j+O_m(n^{-m-1}p^{-4m}),
+ \qquad c_1=-\tfrac12\log(tG),\quad c_2=g_+ .
+\end{equation}
+All estimates hold in the scaled complex neighborhoods, with a
+factor $O(p^{-3})$ per angular derivative. For completeness, on
+the segment near the critical point in the proof of that lemma
+the scaled phase has uniformly bounded higher derivatives and
+negative real quadratic term bounded away from zero. After scaling
+by $\sqrt M$, Taylor expansion in $M^{-1/2}$ on
+$|v_0|\le M^{1/20}$ through degree $2m-1$ has error bounded by
+$C_m M^{-m}(1+|v_0|)^{6m}e^{-c v_0^2}$ after including the
+quadratic term. This follows by Cauchy's estimate on a circle of
+radius $c'(1+|v_0|)^{-3}$ for the parameter $M^{-1/2}$ in the
+higher terms of the exponential. The odd powers integrate to
+zero. The same conclusions follow for the logarithm by expanding
+the factor near one. In particular $c_j=O_j(p^{4-4j})$ for
+$j\ge2$ and $(c_1)_u=O(p^{-3})$. The coefficients can be
+obtained by ordinary Gaussian moments, using the phase derivatives
+at the saddle.
+
+Set $U_j=2\Im (c_j)_u$, $d=a_n-a$ and
+$\Phi(d)=(a+d)\log(1+d/a)-d$. Then $U_j=O_j(p^{1-4j})$.
+The terms linear in the derivative of $e$ can be integrated by
+parts using $R_u=-b/2$ and $\Im e=0$ at $0,\pi$. Hence the
+expression averaged in \eqref{eq:meanenergy}, after taking out
+$n^2$ and before subtracting $t/8$, is equivalent under the
+average to
+\begin{align}
+  aR&+a\Re e+b\Im e+n^{-1}a\log a \notag\\
+    &+d\big(\Re e+n^{-1}(1+\log a)\big)
+          +n^{-1}\Phi(d).                                     \label{eq:expandenergy}
+\end{align}
+The logarithm at first order cancels in the parentheses, since
+$\Re c_1+\log a=\log(a/\sqrt{|tG|})=O(1)$. The same cancellation
+holds in $a\Re c_1+a\log a$. Define
+\begin{align*}
+ \cE_0(t)&=\log 2+\langle a(R-\log 2)\rangle-t/8,\\
+ \cE_1(t)&=\langle a(\Re c_1+\log a)+b\Im c_1\rangle,\\
+ \cE_2(t)&=\langle a\Re c_2+b\Im c_2+U_1(\Re c_1+\log a+1)\rangle
+\end{align*}
+and let $\cE_j$ for $j\ge3$ be the averaged coefficient of
+$n^{-j}$ in \eqref{eq:expandenergy}. Here $\langle a\rangle=1$
+by \eqref{eq:dv}. The angular integrands, apart from the
+elementary summands outside the averages, are
+$O_j(p^{5-4j})$ at every order. Indeed $d/a=O(M^{-1})$,
+$R-\log 2=O(p^4)$, and all terms beyond the constant in
+\eqref{eq:expandenergy} have expansions bounded termwise by
+$C_j p^5 M^{-j}$. This follows directly from \eqref{eq:elocal}
+and its derivative, expanding $\Phi(d)/a$ in $d/a$.
+The pointwise error through $j=m$ is $O_m(p^5 M^{-m-1})$,
+by the same bounds on the remainders. After integration and
+multiplication by $n^2$ it is
+\[
+ O_m\left(n^{1-m}\int_0^\pi
+                (|h|^{1/2}+u^{1/3})^{1-4m}\,\dd u\right)
+                         =O_m(|Z|^{2-2m}).
+\]
+Taking $k=m+1$ in \eqref{eq:meanenergy} proves
+\begin{equation}\label{eq:largetime}
+       T_n(t/n)-B(n,t)=
+        \sum_{j=0}^m n^{2-j}\cE_j(t)+O_m(|Z|^{2-2m}).
+\end{equation}
+
+
+\subsection{The singular parts of the continuous coefficients}
+
+Write $\nu_j=4-2j$. We show that for $j=0,1,2$ there are constants
+$d_{j,l}$ such that as $h\to0$ in a sector about the positive axis,
+\begin{align}
+ \cE_j(4+h)&=\sum_{l=0}^{\nu_j}d_{j,l}h^l+
+                      \lambda_j h^{\nu_j}\log h+o(|h|^{\nu_j}),\label{eq:sing}\\
+ (\lambda_0,\lambda_1,\lambda_2)&=
+ \left(-\frac{\sqrt3}{2048\pi},-\frac{\sqrt3}{128\pi},
+                                   \frac{7\sqrt3}{24\pi}\right).
+                                                               \label{eq:lambda}
+\end{align}
+For $j\ge3$ we have
+\begin{equation}\label{eq:poweronly}
+          \cE_j(4+h)=d_j h^{\nu_j}+o(|h|^{\nu_j}).
+\end{equation}
+
+To prove these estimates near the cut put
+$y=(3u/2)^{1/3}$ and $s=h/(4y^2)$. First take $h>0$.
+For $0\le s\le1$, $y$ small, write
+\[
+       A=yF(s,y^2),\qquad
+       tG=y^2(F^2-s+s y^2F^2).
+\]
+By \eqref{eq:localmodel} the leading relation for $f=F(s,0)$
+is $f^3-3s f=\ii$. The root with positive real and imaginary
+parts is simple. Indeed writing $f=\alpha+\ii\beta$ gives
+$\alpha^2=3(\beta^2+s)$ and $8\beta^3+6s\beta=1$.
+The implicit function theorem thus gives joint analyticity
+near this compact parameter set. For $0\le y\le\sqrt h/2$
+one can instead write $A=\sqrt h\,\widetilde F(y/\sqrt h,h)$
+with the same analyticity, by dividing the equation by $h^{3/2}$.
+At $y=0,h=0$ the scaled positive root is $\sqrt3/2$.
+Both scaled real parts and the scaled real parts of $tG$
+stay bounded away from zero. These constructions also apply for
+complex $h$ in a small sector using the scaled holomorphic
+branches, with the split made at $y=\sqrt{|h|}/2$.
+
+In these variables the angular integrand of $\cE_j$ has the forms
+\begin{equation}\label{eq:homogeneous}
+   y^{5-4j}J_j(s,y^2),\qquad
+   h^{(5-4j)/2}\widetilde J_j(y/\sqrt h,h)
+\end{equation}
+in the respective ranges, with analytic factors near the indicated
+compact sets. To check this for all $j$, in the first range
+scale the phase difference by $y^4$ and the local integration
+variable by $y$. Its Taylor coefficients are analytic in
+$s,y^2$ by \eqref{eq:tay} and the even Taylor series of
+$\log\cosh$. The scaled Hessian stays nonzero. Thus the Gaussian
+expansion in powers of $(ny^4)^{-1}$ gives $c_j$ for $j\ge2$
+as $y^{4-4j}$ times an analytic function. In $c_1$ the explicit
+$-\log y$ cancels in \eqref{eq:expandenergy}, and each angular
+derivative costs $y^{-3}$ since $\partial_u=(2y^2)^{-1}\partial_y$
+at fixed $h$. Also $R-\log2$ has a factor $y^4$.
+This gives the first form. Scaling by $\sqrt h$ in the second
+range proves the other form. In this inner chart the coefficients
+are analytic in $(y/\sqrt h)^3$, since this is proportional to the
+scaled angle $u/h^{3/2}$. Angular differentiation therefore costs
+$O(|h|^{-3/2})$ with no singularity at zero.
+In both cases real and imaginary
+parts stand for the continuations specified above.
+
+Here are details of integration. The measure is $2y^2\,\dd y/\pi$.
+Outside a fixed small neighborhood of the cut the dependence
+on $h$ is analytic. For $j\le2$ and
+$\sqrt{|h|}/2\le y\le y_0$, replace
+$J_j(s,y^2)$ by $J_j(s,0)$ plus $y^2$ times an analytic function.
+The latter part has an expansion through degree $\nu_j$ in $h$
+with error $o(|h|^{\nu_j})$. In fact the Taylor error in $s$
+after this degree costs
+$O(|h|^{\nu_j+1}(1+|\log |h||))$, and the coefficient integrals
+may be extended down to zero with error $O(|h|^{\nu_j+1})$.
+The terms in $J_j(s,0)$ of degree less than $\nu_j$ give the
+lower polynomial terms. The term of degree $\nu_j$ has measure
+proportional to $\dd y/y$ and gives
+\begin{equation}\label{eq:scoeff}
+            \lambda_j=-\frac{[s^{\nu_j}]J_j(s,0)}
+                                      {\pi\,4^{\nu_j}} .
+\end{equation}
+After subtracting these terms, substituting $y=\sqrt h\,v$
+at real $h>0$ leaves $h^{\nu_j}$ times a convergent integral
+at infinity, with tail integrand $O(v^{-3})$. The part
+$0\le y\le\sqrt h/2$ has a limit after division by $h^{\nu_j}$
+by the second form in \eqref{eq:homogeneous}.
+For $j\ge3$ scale the entire integral this way. The power
+$v^{7-4j}$ is integrable at infinity and the inner expression
+is bounded on compact $v$ intervals.
+
+These arguments give the limits on the positive ray. The
+corresponding quotients after subtraction of the lower polynomial
+terms and the logarithm, and division by $h^{\nu_j}$, are
+bounded in the small sector. Indeed use the same estimates with
+$|h|$ in the split and the scaling, noting that
+$\log h-\log|h|$ is bounded. For the logarithmic term the
+coefficient integral down to $\sqrt{|h|}/2$ uses $\log|h|$.
+The integrals defining the lower polynomial terms are unchanged.
+For any sequence $r\downarrow0$ apply normal families to these
+quotients at $h=rz$ on compact subsets of the sector in $z$.
+Their limits on the positive ray are constant, so the identity
+theorem proves the same limits uniformly on a smaller sector.
+
+
+\subsection{Evaluation and matching}
+
+Let $w_0=e^{\ii\pi/6}$. The cubic relation gives
+\[
+ f=w_0+\bar w_0 s+w_0s^3/3-\bar w_0s^4/3+O(s^5).
+\]
+Using \eqref{eq:localmodel} and \eqref{eq:expandenergy} on the
+real slice gives
+\begin{align*}
+ J_0(s,0)&=\Re f\cdot\Re(f^4/4-s f^2/2),\\
+ J_1(s,0)&=\Re f\cdot\log\frac{\Re f}{\sqrt{|f^2-s|}}
+                    -\tfrac12\Im f\cdot\arg(f^2-s).
+\end{align*}
+In the second line the coefficients at orders one and two
+in the logarithm are $3/4,-3/8$, and in the argument they
+are $-\sqrt3/2,-\sqrt3/4$. Multiplication gives
+\[
+       [s^4]J_0(s,0)=[s^2]J_1(s,0)=\sqrt3/8 .
+\]
+At $s=0$ we have $y^4 c_2\to7w_0^{-4}/12$ by \eqref{eq:amp},
+and $y^3U_1\to0$ since $\arg(tG)=\pi/3+O(y^2)$
+with analytic error in $y^2$. Thus
+$J_2(0,0)=(7/12)\Re(\bar w_0 w_0^{-4})=-7\sqrt3/24$.
+Substitution in \eqref{eq:scoeff} proves \eqref{eq:lambda}.
+
+Finally let $\Theta_0(t)=t/6-\tfrac12\log t$ and
+$\Theta_1(t)=-t/4+\tfrac12\log t$. For fixed $Z$ and
+$h=Z/\sqrt n$,
+\[
+ B(n,4+h)-B(n,4)=
+ \sum_{j=0}^1 n^{2-j}\big(\Theta_j(4+h)-\Theta_j(4)\big)+o(1)
+\]
+by the expansion of $\log((e^s-1)/s)$ at zero.
+By Theorems~\ref{th:main} and~\ref{th:centers},
+\begin{align*}
+ D_n(Z)\exp\Big(&-B(n,4)-n^2 A_0-n B_0
+             -(n^{3/2} A_1+\sqrt n\,B_1)Z\\
+       &-nA_2 Z^2/2-\sqrt n\,A_3 Z^3/6
+                    +\mathcal L(Z)(\log n)/2\Big)
+       \longrightarrow\mathcal G(Z)
+\end{align*}
+locally uniformly. The function on the left has no zeros for
+$|\arg Z|<\theta$, $Z_0<|Z|<c\sqrt n$, by \eqref{eq:sample},
+so Hurwitz's theorem gives nonvanishing there in the limit
+with the upper bound removed. Since $\mathcal G$ is positive
+on the real line, a reduction of the angle handles the remaining
+compact interval. Local uniform convergence of the real branches
+of the logarithms, continued from the positive axis within the
+sector, follows as well.
+
+Insert \eqref{eq:largetime}, \eqref{eq:sing} and
+\eqref{eq:poweronly} into the logarithm on the left.
+The $\log n$ terms cancel by \eqref{eq:L} and
+\eqref{eq:lambda}. The positive powers of $\sqrt n$ have
+polynomial coefficients in $Z$. These vanish identically,
+since the expression is bounded as $n\to\infty$ for every fixed
+large positive $Z$. In particular
+\[
+ A_j=j!\,d_{0,j}+\Theta_0^{(j)}(4) \qquad (j=2,3).
+\]
+Taking $n\to\infty$ at each fixed large $Z$ in the sector
+leaves \eqref{eq:sector}, with
+\[
+ d_0=d_{0,4}+\Theta_0^{(4)}(4)/24,\quad
+ d_1=d_{1,2}+\Theta_1''(4)/2,\quad d_2=d_{2,0}.
+\]
+Indeed the bound in \eqref{eq:largetime} was uniform, and all
+little-oh terms tend to zero at fixed $Z$. Cauchy's formula
+gives the derivative estimates. This completes the proof of
+Theorem~\ref{th:sector}.
+
+
+\paragraph{Status.}
+This AI-assisted research preprint has not undergone peer review
+or formal verification.
+
+\begin{thebibliography}{9}
+\bibitem{Kab}
+Z. Kabluchko,
+\href{https://doi.org/10.5802/ahl.227}{Lee--Yang zeroes of the
+Curie--Weiss ferromagnet, unitary Hermite polynomials, and the
+backward heat flow},
+\emph{Ann. Henri Lebesgue} \textbf{8} (2025), 1--34.
+
+\bibitem{LHW}
+S. Li, T. Hu and D. Wang,
+\href{https://arxiv.org/abs/2612.00653}{Plancherel--Rotach
+asymptotics of unitary Hermite polynomials and distribution
+of Lee--Yang zeros of Curie--Weiss model}, arXiv:2612.00653 (2026).
+
+\bibitem{Schubr}
+S. Schubr,
+\href{https://doi.org/10.5281/zenodo.25639132}{Two clusters
+suffice for Sokal's minimal collision angle conjecture},
+Luminary Research Archive, LO-2026-0682, edition 15,
+25 December 2026.
+
+\bibitem{Sokal}
+A. D. Sokal,
+\href{https://semflajolet.math.cnrs.fr/wp-content/uploads/2022/03/Sokal-slides-IHP.pdf}{\emph{Coefficientwise
+total positivity (via continued fractions) for some Hankel matrices of
+combinatorial polynomials}},
+S\'eminaire Philippe Flajolet, 5 June 2014, slides 32--34.
+\end{thebibliography}
+\end{document}
